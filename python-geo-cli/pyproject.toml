@@ -74,6 +74,11 @@ dev = [
     "jupyterlab>=4.1.0",
 ]
 
+[tool.uv]
+# keplergl 0.3.2 ships only an sdist whose build needs jupyterlab 3.x; jupyterlab 3.6 pulls
+# y-py, which has no Windows wheel for Python 3.12 (and its sdist does not build).
+build-constraint-dependencies = ["jupyterlab<3.6; sys_platform == 'win32'"]
+
 [tool.pytest.ini_options]
 minversion = "8.0"
 addopts = "-ra -q --strict-markers --strict-config"

@@ -1,0 +1,9 @@
+# Always check out text files with LF, even on Windows with core.autocrlf=true.
+# Formatters (biome, prettier, ruff, gofmt, rustfmt) and shell hooks expect LF.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.gif binary
+*.ico binary
+*.parquet binary
