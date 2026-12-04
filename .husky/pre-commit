@@ -108,7 +108,8 @@ fi
 
 # Prevent committing large files
 echo "📏 Checking file sizes..."
-large_files=$(find . -type f -not -path "./.git/*" -not -path "./node_modules/*" -not -name "*.lock" -size +10M)
+# Only staged files: build output (.venv, target, nested node_modules) is gitignored.
+large_files=$(git diff --cached --name-only --diff-filter=AM -z | xargs -0 -r -I{} find {} -maxdepth 0 -type f -not -name "*.lock" -size +10M)
 if [ -n "$large_files" ]; then
     echo "❌ Large files detected:"
     echo "$large_files"
