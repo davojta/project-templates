@@ -4,6 +4,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"testing"
 )
@@ -18,6 +19,9 @@ func TestMain(m *testing.M) {
 	defer func() { _ = os.RemoveAll(tmp) }()
 
 	binaryPath = filepath.Join(tmp, "go-cli")
+	if runtime.GOOS == "windows" {
+		binaryPath += ".exe" // exec.Command cannot run a binary without the .exe suffix on Windows
+	}
 	build := exec.Command("go", "build", "-o", binaryPath, ".")
 	build.Dir = ".."
 	if out, err := build.CombinedOutput(); err != nil {

@@ -18,10 +18,12 @@ def run_cli(*args: str) -> subprocess.CompletedProcess[str]:
     """Run `python -m python_cli.cli` with the given arguments."""
     env = os.environ.copy()
     env["PYTHONPATH"] = os.pathsep.join(filter(None, [str(SRC_DIR), env.get("PYTHONPATH")]))
+    # Force UTF-8 on both ends; Windows otherwise uses the ANSI code page (e.g. cp1252).
+    env["PYTHONUTF8"] = "1"
     return subprocess.run(
         [sys.executable, "-m", "python_cli.cli", *args],
         capture_output=True,
-        text=True,
+        encoding="utf-8",
         env=env,
         check=False,
     )
